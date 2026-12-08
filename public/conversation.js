@@ -33,6 +33,7 @@ function attributeQuestion(row,attribute,state){
  let text=questionText(config.questions[attribute],s);
  if(state.draft.reporter?.role==='caregiver'||state.profile.reporter?.role==='caregiver')text='If the patient has told you: '+text+' You can leave this blank.';
  if(attribute==='severity'&&s.intensityText)text='You described it as “'+s.intensityText+'”. '+text;
+ if(attribute==='severity'&&P.severityAnchors)text+='\n'+P.severityAnchors(s.id,state.profile).map(a=>a.level+': '+a.text).join('\n');
  return {id:s.id+':'+attribute,kind,symptom:s.id,entryIndex:row.entryIndex,key,text,choices:[...P.labels[attribute]]};
 }
 function ratingQuestion(row,state){return attributeQuestion(row,'severity',state);}

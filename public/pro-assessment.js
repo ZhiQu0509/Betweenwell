@@ -74,6 +74,24 @@ add('sexualInterest','Decreased libido',68,['severity'],'Libido decreased','the 
 add('injectionSite','Pain and swelling at injection site',79,['presence'],'Injection site reaction','discomfort, swelling or redness where you had an injection or IV');
 add('hoarseness','Hoarseness',6,['severity'],'Hoarseness','the hoarse voice');
 add('chills','Chills',74,['frequency','severity'],'Chills','the chills');
+const ANCHOR_LEVELS=['Mild','Moderate','Severe','Very severe'];
+const GENERIC_ANCHORS=['I notice it, but it does not change what I do.','I have to slow down or do things differently.','It stops me doing some things I need to do.','It stops me doing almost everything.'];
+const ANCHORS={
+ nausea:['I noticed it, but I ate and drank as usual.','I ate or drank less than usual.','I could manage only a few bites or sips.','I could not eat or drink at all.'],
+ vomiting:['I could eat and drink normally afterward.','I could drink, but eating was hard.','I could keep down only small sips.','I could not keep anything down, even water.'],
+ fatigue:['I felt tired, but I did my usual things.','I needed extra rests to get through the day.','Washing, dressing or making food needed help or was too much.','I could not get up or do anything for myself.'],
+ numbness:['I notice it, but I can use my hands and feet as usual.','Buttons, my phone or small objects are harder to handle.','I need help with dressing or holding things, or walking feels unsafe.','I cannot use my hands or feet for daily tasks.'],
+ mouth:['It hurts a little, but I eat as usual.','I switched to softer foods.','I can manage only liquids or a few bites.','I cannot eat or drink because of it.'],
+ pain:['I notice it, but it does not stop what I do.','It makes me stop or slow down.','It stops me eating, moving or sleeping.','It fills my attention and I cannot rest or do anything else.'],
+ handFoot:['Redness or tenderness, but I can hold things and walk normally.','Holding things or wearing shoes is uncomfortable.','The skin is cracked, blistering or peeling, and I cannot do my usual tasks.','I cannot hold things or walk because of it.'],
+ skinRadiation:['Slightly pink or dry, and clothing feels fine.','Red and sore, and clothing rubs and hurts.','Peeling or weeping skin, and even resting hurts.','Open skin, or pain that stops me sleeping or doing anything.']
+};
+function severityAnchors(id,profile={}){
+ const radio=profile.treatment==='radiation'||(profile.modalities||[]).includes('radio');
+ const key=id==='skin'&&radio?'skinRadiation':id;
+ const list=ANCHORS[key]||GENERIC_ANCHORS;
+ return ANCHOR_LEVELS.map((level,i)=>({level,text:list[i]}));
+}
 function get(id,profile={}){
  let raw=map[id];
  if(id==='skin'&&(profile.treatment==='radiation'||(profile.modalities||[]).includes('radio')))raw={id,proTerm:'Radiation skin reaction',itemNumber:36,attributes:['severity'],ctcaeTerm:'Dermatitis radiation',spoken:'the skin discomfort in the treatment area',clinicalPrompts:[prompt('skinAppearance','How does the skin in the treatment area look or feel today?'),prompt('skinOpen','Is the skin blistering, peeling, open or weeping fluid anywhere?'),prompt('skinCare','Have you had to stop using, or change, anything you put on the skin?')]};
@@ -102,6 +120,6 @@ function activeAttributes(id,answers={},profile={}){
 }
 function visibleAttributes(symptom,profile={}){return activeAttributes(symptom.id,symptom,profile);}
 const metadata={checked:'2026-11-28',referenceInstrument:'NCI PRO-CTCAE',referenceLibraryVersion:'1.0',referenceLibraryDate:'2023-05-11',referenceQuickGuideDate:'2025-05-12',standardRecallDays:7,dailyRecallDays:1,diaryInstrument:'Betweenwell daily diary',ctcaeVersion:'6.0',ctcaePublished:'2025-07-22',scoresAreClinicianGrades:false,questionWording:'Original daily-diary wording',formalInstrumentUrl:sources.proLibrary.url,termsUrl:sources.proTerms.url};
-const api={get,supports,optionScore,activeAttributes,visibleAttributes,scales,labels,sources,metadata,standardRecallDays:7,dailyRecallDays:1};
+const api={get,severityAnchors,supports,optionScore,activeAttributes,visibleAttributes,scales,labels,sources,metadata,standardRecallDays:7,dailyRecallDays:1};
 root.BetweenwellProAssessment=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
