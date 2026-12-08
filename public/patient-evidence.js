@@ -120,17 +120,17 @@ function assess(id,ctx,text){
   return null;
  }
  const common=CHEMO_ALL.includes(id)||(id==='hairLoss'&&!HAIR_LOSS_NOT.includes(ctx.family))||(fam.taxane&&TAXANE_ACHES.includes(id))||(fam.taxane&&id==='handFoot')||SKINISH.includes(id)&&(fam.usual.includes('skin')||ctx.radio);
- if(common&&!fam.usual.includes(id)){return {level:'usual',text:'It is common during chemotherapy for breast cancer, including '+fam.name+', to have '+w+'. I do not have a reliable count for it. Tell your care team if it stops you doing usual things.',anchor:'regimens'};}
+ if(common&&!fam.usual.includes(id)){return {level:'usual',text:'',anchor:'regimens'};}
  if(fam.usual.includes(id)){
   const own=fam.n&&fam.n[id];
   let line;
   if(own)line='Patients like you, on '+fam.name+': '+own.charAt(0).toLowerCase()+own.slice(1)+(/low platelets/.test(own)?'.':' also have '+w+'.');
   else if(CHEMO_N[id])line='Patients like you, on chemotherapy for breast cancer: '+CHEMO_N[id].charAt(0).toLowerCase()+CHEMO_N[id].slice(1)+' also have '+w+'. '+'It is a known effect of '+fam.name+'.';
-  else line='It is common with '+fam.name+'. I do not have a reliable count for it.';
-  if(id==='numbness'&&fam.taxane)line+=' Tell your care team about any new change, because it can need a dose change.';
-  if(id==='diarrhea'&&ctx.family==='cape')line+=' '+fam.extra[0];
-  if(id==='diarrhea'&&fam.immune)line+=' On immunotherapy, diarrhea that is bloody, or 4 or more stools a day over your usual, can be bowel inflammation: call your care team.';
-  if(id==='skin'&&fam.immune)line+=' A new rash on immunotherapy: tell your care team.';
+  else line='';
+  if(id==='numbness'&&fam.taxane)line+=(line?' ':'')+'Tell your care team about any new change, because it can need a dose change.';
+  if(id==='diarrhea'&&ctx.family==='cape')line+=(line?' ':'')+fam.extra[0];
+  if(id==='diarrhea'&&fam.immune)line+=(line?' ':'')+'On immunotherapy, diarrhea that is bloody, or 4 or more stools a day over your usual, can be bowel inflammation: call your care team.';
+  if(id==='skin'&&fam.immune)line+=(line?' ':'')+'A new rash on immunotherapy: tell your care team.';
   return {level:'usual',text:line,anchor:ctx.family==='cape'?'capecitabine':ctx.family==='tdm1'?'tdm1':id==='numbness'?'neuropathy':id==='fatigue'?'fatigue':'nausea',own:!!own};
  }
  return {level:'unusual',text:'Patients on '+fam.name+' do not usually have '+w+' from it. It may have another cause. Tell your care team about it.',anchor:'regimens'};
@@ -151,6 +151,7 @@ function respond(ids,text,state,opts){
  });
  const hardFlag=items.some(i=>i.flag&&(i.level==='emergency'||i.level==='urgent'));
  if(hardFlag){const em=items.some(i=>i.flag&&i.level==='emergency');for(let k=items.length-1;k>=0;k--)if(!items[k].flag&&(em||(items[k].level!=='emergency'&&items[k].level!=='urgent')))items.splice(k,1);}
+ for(let k=items.length-1;k>=0;k--)if(!items[k].text)items.splice(k,1);
  items.sort((a,b)=>order[a.level]-order[b.level]);
  const seen=new Set(),pick=[];
  for(const it of items){if(seen.has(it.text))continue;seen.add(it.text);pick.push(it);}
