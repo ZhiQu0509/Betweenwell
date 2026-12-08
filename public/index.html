@@ -2,68 +2,60 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fffdf9">
-<meta name="description" content="Betweenwell is a home journal for people receiving chemotherapy or radiotherapy. Type or speak about your day, understand your care instructions, and bring a clear note to your next visit.">
-<meta property="og:title" content="Betweenwell — How was today?"><meta property="og:description" content="Type or speak about your day. Keep symptoms, medicines and questions together for your next cancer-care visit."><meta property="og:type" content="website">
-<title>Betweenwell — How was today?</title><link rel="stylesheet" href="landing.css?v=4"><script src="landing.js?v=4" defer></script>
+<meta name="description" content="Tell Betweenwell how you feel during chemotherapy or radiotherapy. It keeps your notes and questions for your next visit.">
+<meta property="og:title" content="Betweenwell — How was today?"><meta property="og:description" content="Tell us how you feel. We keep it for your next visit."><meta property="og:type" content="website">
+<title>Betweenwell — How was today?</title><link rel="stylesheet" href="landing.css?v=5"><script src="landing.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar wrap">
  <a class="wordmark" href="./" aria-label="Betweenwell home">betweenwell</a>
- <nav aria-label="Main navigation"><a href="app.html#today" data-demo>Check-in</a><a href="app.html#care" data-demo>Instructions</a><a href="app.html#trends" data-demo>Records</a><a href="care-team.html">Care team</a><a href="evidence.html">Evidence</a><a href="assessment-reference.html">Sources</a></nav>
+ <nav aria-label="Main navigation"><a href="app.html#today" data-demo>Check in</a><a href="app.html#care" data-demo>Instructions</a><a href="app.html#trends" data-demo>Records</a><a href="evidence.html">Evidence</a></nav>
 </header>
 
 <main id="main" class="wrap page">
  <section class="lead" aria-labelledby="hero-title">
-  <p class="label">For people having chemotherapy or radiotherapy</p>
   <h1 id="hero-title">How was<br>today?</h1>
-  <p class="lede">Type or speak. Betweenwell asks about what is missing and keeps your symptoms, medicines and questions together for your next visit.</p>
-  <p class="action"><a class="button" href="app.html#today" data-demo>Start a check-in</a><span class="note">Fictional patient. No account. Saved only in your browser.</span></p>
-
-  <p class="rhythm"><span class="label">When</span>Morning. Evening. Any time something feels different.</p>
+  <p class="lede">Tell us in your own words. We ask what is missing and keep it for your next visit.</p>
+  <p class="action"><a class="button" href="app.html#today" data-demo>Start a check-in</a><span class="note">Practice with a made-up patient.<br>No sign-up.</span></p>
 
   <nav class="index" aria-label="What you can do">
-   <p class="label">What you can do</p>
    <ol>
-    <li><a href="app.html#today" data-demo><span class="n">01</span><span class="t">Check in</span><span class="d">Say how you are in your own words.</span><span class="go">Open</span></a></li>
-    <li><a href="app.html#care" data-demo><span class="n">02</span><span class="t">Understand instructions</span><span class="d">Paste or upload what your care team gave you.</span><span class="go">Open</span></a></li>
-    <li><a href="app.html#trends" data-demo><span class="n">03</span><span class="t">Look back</span><span class="d">Compare the same day across cycles, or follow a radiotherapy course.</span><span class="go">Open</span></a></li>
-    <li><a href="app.html#records" data-demo><span class="n">04</span><span class="t">Prepare for the visit</span><span class="d">One note with what happened and what to ask.</span><span class="go">Open</span></a></li>
-    <li><a href="care-team.html"><span class="n">05</span><span class="t">For your care team</span><span class="d">What a clinician sees: the usual, and what is worth asking about.</span><span class="go">View</span></a></li>
+    <li><a href="app.html#today" data-demo><span class="n">01</span><span class="t">Check in</span><span class="d">Say how you feel today.</span></a></li>
+    <li><a href="app.html#care" data-demo><span class="n">02</span><span class="t">Your instructions</span><span class="d">Paste what your care team gave you. Read it in plain words.</span></a></li>
+    <li><a href="app.html#trends" data-demo><span class="n">03</span><span class="t">Look back</span><span class="d">See how you felt across your treatment.</span></a></li>
+    <li><a href="app.html#records" data-demo><span class="n">04</span><span class="t">Your visit note</span><span class="d">One page: what happened and what to ask.</span></a></li>
    </ol>
   </nav>
  </section>
 
  <section class="sample" aria-labelledby="sample-title">
-  <p class="label" id="sample-title">Try it here · sample check-in</p>
+  <p class="label" id="sample-title">Try it</p>
   <div class="turn"><h2>You</h2><p>“I vomited after breakfast.”</p></div>
-  <div class="turn ask"><h2>Betweenwell</h2><p>“How many times did you vomit?”</p></div>
+  <div class="turn ask"><h2>Betweenwell</h2><p>“How many times?”</p></div>
   <div class="choices" role="group" aria-label="Choose an answer">
    <button type="button" data-answer="once" aria-pressed="false">Once</button>
-   <button type="button" data-answer="twice" aria-pressed="false">Twice, half an hour apart</button>
-   <button type="button" data-answer="more" aria-pressed="false">Three or more times</button>
+   <button type="button" data-answer="twice" aria-pressed="false">Twice</button>
+   <button type="button" data-answer="more" aria-pressed="false">Three or more</button>
   </div>
-  <div class="turn reply" id="reply" hidden aria-live="polite"><h2>You</h2><p id="reply-text"></p></div>
 
-  <div class="normal" id="normal" hidden aria-live="polite"><p class="label">Is this normal?</p><p>Common after breast-cancer chemotherapy. In two studies of women on this kind of treatment, 38 to 63 in 100 had nausea and 11 to 25 in 100 vomited. Keep noting it.</p><p>A temperature of 100.4°F (38°C) or higher: call your care team right away. Ask them how many times you vomit, or how long you go without fluids, before they want a call.</p><p class="small">From published studies and public-health guidance, not forum posts. Groups in studies differ from you. <a href="evidence.html#nausea">Where these numbers come from</a>. Not medical advice.</p></div>
+  <div class="normal" id="normal" hidden aria-live="polite">
+   <h2>Is this normal?</h2>
+   <p>It is common with chemotherapy. About 4 to 6 in 10 people feel sick. About 1 in 10 to 1 in 4 vomit.</p>
+   <p>Fever of 100.4°F (38°C) or more? Call your care team right away.</p>
+   <p><a href="evidence.html#nausea">Where these numbers come from</a></p>
+  </div>
 
-  <h3 class="label rec-label">In the record you review</h3>
-  <dl class="record">
-   <div><dt>Symptom</dt><dd>Vomiting</dd></div>
-   <div><dt>When</dt><dd>Morning, after breakfast</dd></div>
-   <div><dt>Episodes</dt><dd id="rec-count">Still to ask</dd></div>
-   <div><dt>Daily impact</dt><dd id="rec-impact">Still to ask</dd></div>
-   <div><dt>What helped</dt><dd id="rec-helped">Still to ask</dd></div>
-   <div><dt>Care difficulty</dt><dd>Missed a medicine: the food directions were unclear</dd></div>
+  <dl class="record" aria-label="Your note">
+   <div><dt>What</dt><dd>Vomiting, after breakfast</dd></div>
+   <div><dt>How many</dt><dd id="rec-count">We will ask</dd></div>
+   <div><dt>What helped</dt><dd id="rec-helped">We will ask</dd></div>
   </dl>
-  <p class="quote-row"><span class="label">A question to bring</span>“Should I take this medicine with food?”</p>
-  <p class="note">A count is not a severity rating. You review and edit everything before saving.</p>
  </section>
 </main>
 
 <footer class="foot wrap">
- <p class="urgent"><strong>Feeling very unwell?</strong> Call your care team. Betweenwell is a prototype and does not give medical advice.</p>
- <p>Demo covers breast-cancer chemotherapy and radiotherapy.</p>
- <p class="links"><a href="evidence.html">Where the numbers come from</a><a href="assessment-reference.html">Sources &amp; symptom questions</a><a href="https://github.com/ZhiQu0509/Betweenwell">GitHub</a><a href="mailto:zhi_qu@hms.harvard.edu">Contact</a></p>
+ <p><strong>Feeling very unwell? Call your care team.</strong> Betweenwell is a prototype. It does not give medical advice.</p>
+ <p class="links"><a href="care-team.html">For doctors</a><a href="assessment-reference.html">Sources</a><a href="https://github.com/ZhiQu0509/Betweenwell">GitHub</a><a href="mailto:zhi_qu@hms.harvard.edu">Contact</a></p>
 </footer>
 </body></html>
