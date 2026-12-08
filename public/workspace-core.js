@@ -104,6 +104,7 @@ function parse(text,profile={}){
  }
  const temp=t.match(/(?:temperature|temp|体温)\s*(?:was|is|of|:|是|为)?\s*(\d+(?:\.\d+)?)\s*(°?\s*[cf]|摄氏度|华氏度|度)?/);
  if(temp)result.temperature={value:temp[1],unit:temp[2]?(/华氏|f/i.test(temp[2])?'F':'C'):'Unit not recorded'};
+ if(result.symptoms.some(s=>s.id==='handFoot')&&!/\b(?:pain\w*|hurt\w*|ach\w*)\b/i.test(raw.replace(/\bsore\b/gi,''))){result.symptoms=result.symptoms.filter(s=>s.id!=='pain');}
  for(const s of result.symptoms)if(s.id==='diarrhea')s.baselineCount=baselineCount(raw);
  if(result.symptoms.length===1){const s=result.symptoms[0];if(!s.severity)s.severity=severity(raw);if(s.interference==='Not recorded')s.interference=impact(raw)||'Not recorded';}
  result.barriers=T.parseBarriers(raw,result.medications);
