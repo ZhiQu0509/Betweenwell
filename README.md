@@ -26,3 +26,9 @@ Edit the files under `public/` and push to `main`. Check the **Deploy GitHub Pag
 Run `python3 -m http.server 8768 --directory public` and open `http://localhost:8768/`.
 
 Demo records stay in the browser where they were entered. Use fictional information when exploring the prototype.
+
+## Brand and positioning
+
+The public website introduces Betweenwell through the patient's days at home and the question asked at the next visit. Its product focus is symptom-specific follow-up, the reasons a care task was difficult, and treatment context retained alongside the original account. The comparison note links to the current public descriptions of Careology, Wave Health and Heylixir; it does not claim these general feature categories are exclusive to Betweenwell.
+
+The website uses type, open spacing and concrete product examples, without stock photography or generated illustrations.

@@ -1,0 +1,11 @@
+/* Betweenwell identity shared by the project site and patient workspace. */
+:root{--green:#9b4634;--deep:#803724;--ink:#2e302d;--muted:#69665f;--line:#d9d4cb;--canvas:#fffdf9;--paper:#fffdf9;--pale:#f5f0e7;--soft:#f5f0e7;--accent:#9b4634}
+.wordmark,.entry-layout .brand{color:var(--green)}
+.workspace-header,.sample-strip,.chat-header,.chat-compose{background:var(--paper)}
+.conversation-sidebar{background:var(--paper)}
+.chat-turn.patient .chat-bubble{color:var(--ink)}
+.sample-strip{color:var(--muted)}
+.chat-quick button[aria-pressed=true],.severity-option[aria-pressed=true]{background:var(--soft);border-color:var(--green)}
+.pathway-card[aria-current=true],.pathway-cancer[aria-pressed=true]{border-color:var(--green)}
+input[type=checkbox]{accent-color:var(--green)}
+@media print{body{background:#fff}}
