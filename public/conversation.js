@@ -3,6 +3,7 @@
 const C=root.BetweenwellWorkspaceCore||(typeof require==='function'?require('./workspace-core.js'):null);
 const K=root.BreastKnowledge||(typeof require==='function'?require('./breast-knowledge.js'):null);
 const T=root.BetweenwellTreatmentContext||(typeof require==='function'?require('./treatment-context.js'):null);
+const PE=root.BetweenwellPatientEvidence||(typeof require==='function'?(()=>{try{return require('./patient-evidence.js');}catch(e){return null;}})():null);
 const P=root.BetweenwellProAssessment||(typeof require==='function'?require('./pro-assessment.js'):null);
 const copy=x=>JSON.parse(JSON.stringify(x));
 const norm=x=>String(x||'').replace(/[’‘]/g,"'").trim().toLowerCase();
@@ -189,8 +190,16 @@ function turn(previous,text){
  const question=next(state,ctx);ctx.pending=question;state.conversation=ctx;
  const sources=flags.filter(f=>!priorFlagIds.has(f.id)).map(f=>f.source).slice(0,1);
  ctx.normalShown=ctx.normalShown||[];
- const fresh=[...new Set(parsed.symptoms.map(s=>s.id))].filter(id=>NORMAL[id]&&!ctx.normalShown.includes(id)).slice(0,2);
- if(fresh.length){reply+=' Is this normal? '+fresh.map(id=>NORMAL[id].text).join(' ');fresh.forEach(id=>{ctx.normalShown.push(id);if(!sources.some(x=>x.url==='evidence.html#'+NORMAL[id].anchor))sources.push({title:'Where these numbers come from',url:'evidence.html#'+NORMAL[id].anchor});});}
+ const ids=[...new Set(parsed.symptoms.map(s=>s.id))];
+ let pe=null;
+ if(PE){try{pe=PE.respond(ids,text,state,{shown:ctx.normalShown});}catch(e){pe=null;}}
+ if(pe&&pe.text){
+  reply+=' '+pe.text;pe.ids.forEach(id=>{if(!ctx.normalShown.includes(id))ctx.normalShown.push(id);});
+  pe.anchors.slice(0,2).forEach(a=>{if(!sources.some(x=>x.url==='evidence.html#'+a))sources.push({title:'Where these numbers come from',url:'evidence.html#'+a});});
+ }else{
+  const fresh=ids.filter(id=>NORMAL[id]&&!ctx.normalShown.includes(id)).slice(0,2);
+  if(fresh.length){reply+=' Is this normal? '+fresh.map(id=>NORMAL[id].text).join(' ');fresh.forEach(id=>{ctx.normalShown.push(id);if(!sources.some(x=>x.url==='evidence.html#'+NORMAL[id].anchor))sources.push({title:'Where these numbers come from',url:'evidence.html#'+NORMAL[id].anchor});});}
+ }
  return {state,reply,question,updates:updateLabels(parsed),sources,answered};
 }
 root.BetweenwellConversation={turn,next,context,clinicalChoices};if(typeof module!=='undefined'&&module.exports)module.exports=root.BetweenwellConversation;
