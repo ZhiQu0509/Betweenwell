@@ -1,0 +1,312 @@
+/* Shared editorial treatment for the working demo and its sign-in page.
+   Loaded last: forms and charts keep their existing behavior. */
+:root{
+  --ink:#243c33;--muted:#626d66;--green:#28564b;--deep:#1b4036;
+  --line:#d3d9d2;--canvas:#fafaf7;--paper:#fafaf7;--soft:#f0f2ec;
+  --pale:#f0f2ec;--red:#8e4838;--accent:#9b5338;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+}
+body{font-size:16px;line-height:1.65;background:var(--canvas)}
+h1,h2,h3{color:var(--ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);outline-offset:4px;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green)}
+
+/* Open sections, with rules used in place of surrounding card outlines. */
+.card,.daily-grid .card{
+  padding:30px 0;margin-bottom:20px;background:transparent;
+  border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;
+}
+.card-heading{align-items:flex-start;margin-bottom:22px}
+.card h2{font:400 27px/1.25 var(--serif);letter-spacing:-.3px}
+.card h3{font-size:17px}
+.card-heading h2{margin:0}
+.page-heading h1,.summary-heading h1{font-size:clamp(35px,3.3vw,53px);line-height:1.12;letter-spacing:-1px}
+.page-heading{margin-bottom:32px}
+.eyebrow{font-size:13px;letter-spacing:1.1px}
+.subtle,.small{font-size:15px;line-height:1.6}
+.tiny,.field-note,.privacy-note,.source-label,.source-links,.note-label,
+.record-reporter,.record-reporter p,.reporter-line,.save-bar p,
+.summary-footer,.cycle-choices small,.cycle-table small{font-size:13px}
+label,.rating-label,.field-grid label{font-size:14px}
+input[type=text],input[type=email],input[type=password],input[type=number],
+input[type=date],input[type=tel],textarea,select{
+  font-size:16px;border-radius:0;background:var(--paper);border-color:#aebbb0;
+}
+select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%2328564b' stroke-width='1.5'/%3E%3C/svg%3E");background-position:right 12px center;background-size:12px 8px;background-repeat:no-repeat}
+button,.primary,.secondary,.button,.button-link,.voice-button,
+.file-control::file-selector-button,.severity-option,.calendar-cell,
+.calendar-name,.text-button{border-radius:0;box-shadow:none}
+.primary,.secondary,.button,.voice-button{min-height:46px;font-size:15px}
+.text-button,.entry-link{font-size:14px}
+.text-button:hover,.entry-link:hover,a:hover{text-decoration-thickness:2px}
+
+/* Workspace header and task hierarchy. */
+.sample-strip{background:transparent;padding-top:9px;padding-bottom:9px;font-size:13px;border-bottom:1px solid var(--line)}
+.sample-strip button{font-size:13px}
+.workspace-header{padding-top:23px;padding-bottom:23px;background:var(--canvas)}
+.wordmark{font-size:34px}
+.wordmark span{font-size:13px;letter-spacing:.3px}
+.workspace-header nav{gap:21px}
+.workspace-header nav a{font-size:14px}
+.profile-button{font-size:14px}
+.profile-button span:first-child{width:auto;height:auto;border-radius:0;background:transparent;border-right:1px solid var(--line);padding-right:10px}
+.pathway-chip{padding:5px 0;border:0;border-radius:0;background:transparent;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.workspace-layout{padding-top:42px;column-gap:38px}
+.treatment-banner,.rhythm,.radio-support,.trend-source,.example-source{
+  padding:18px 0;background:transparent;border:0;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;
+}
+.treatment-banner strong,.rhythm strong,.trend-source strong{font-size:16px}
+.treatment-banner p,.treatment-banner button,.trend-source p{font-size:14px}
+.daily-grid{display:block}
+.daily-grid .card{margin:0 0 20px;padding:28px 0}
+.start-here{display:block;margin-bottom:26px}
+.start-side{display:block}
+.start-here .card{padding:24px 0;margin:0}
+.mini-h,.start-contact ul,.start-brief ul{font-size:14px}
+.radio-support .radio-today{padding:0;background:transparent;border-radius:0}
+.radio-actions{gap:16px}
+.radio-actions .button-link{padding:6px 0;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;font-size:15px}
+
+/* Ratings remain distinct controls. Their examples remain ordinary text. */
+.symptom-picks{gap:8px 16px;margin:22px 0}
+.symptom-picks button{padding:6px 0;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;font-size:14px}
+.symptom-picks button.active{background:transparent;border-bottom:2px solid var(--green)}
+.symptom-tools select{font-size:14px;max-width:220px}
+.symptom-top h3{font-size:21px}
+.symptom-top .recorded,.symptom-top .text-button,.symptom-recall,.assessment-about{font-size:13px}
+.symptom-card{padding:28px 0}
+.severity-option,.standard-rating{font-size:14px;min-height:48px;padding:12px 7px;background:transparent;border:1px solid var(--line);border-radius:0}
+.severity-option[aria-pressed=true]{padding:11px 6px;background:var(--soft);border:2px solid var(--green)}
+.severity-option span{font-size:13px}
+.everyday-example,.baseline-field,.earlier-symptom-context,.guide-summary,
+.empty-state,.profile-source,.care-document{
+  padding:14px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;
+}
+.everyday-example{font-size:14px;color:var(--muted);line-height:1.6}
+.earlier-symptom-context,.profile-source{font-size:13px}
+.empty-state h3{font-size:27px}
+.empty-state p{font-size:16px}
+.symptom-notes{font-size:16px}
+.log-row,.log-row strong,.log-row p,.saved-notes,.record-card p,.record-card details{font-size:14px}
+.log-row{padding-bottom:14px}
+.add-disclosure summary,.add-disclosure .primary,.add-disclosure label{font-size:14px}
+.add-disclosure{padding-top:16px}
+.notes-card{margin-top:12px}
+.save-bar{padding:25px 0;margin-top:28px}
+.unsaved-note,.pathway-note,.record-change-status{
+  padding:13px 0;background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;font-size:14px;
+}
+.unsaved-note{color:var(--accent)}
+
+/* Safety is conveyed by headings and explicit text, without accent bars. */
+.flag,.flag.urgent,.flag.emergency,.check-card,.check-card.tier-contact,
+.check-card.tier-emergency,.check-card.tier-crisis{
+  padding:22px 0;border:0;border-top:1px solid var(--accent);border-bottom:1px solid var(--line);
+  border-radius:0;background:transparent;box-shadow:none;
+}
+.flag h3,.check-verdict h3{color:var(--accent);font-size:19px}
+.flag p,.flag a,.check-card p,.check-card .check-why{font-size:14px}
+.check-icon{display:none}
+.check-empathy{font-size:17px}
+.check-block h4{font-size:14px}
+.check-verdict{display:block}
+
+/* Conversation: readable turns in an open column. */
+.conversation-sidebar{
+  border:0;border-left:1px solid var(--line);border-radius:0;background:var(--paper);
+  box-shadow:none;padding-left:22px;top:132px;max-height:calc(100dvh - 150px);
+}
+.chat-header,.chat-compose{padding-left:0;padding-right:0;background:transparent}
+.chat-header{padding-top:0;padding-bottom:18px}
+.chat-header h2{font-size:25px}
+.chat-header p,.chat-header button,.chat-compose label{font-size:14px}
+.chat-messages{padding:20px 2px 14px 0;gap:24px}
+.chat-turn{max-width:100%}
+.chat-turn.patient{max-width:90%}
+.chat-bubble,.chat-turn.patient .chat-bubble{
+  padding:8px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;
+  font-size:16px;line-height:1.65;
+}
+.chat-turn.patient .chat-bubble{color:var(--green)}
+.chat-bubble a,.chat-bubble details,.chat-bubble blockquote{font-size:14px}
+.chat-bubble blockquote{border-left:0;padding-left:0}
+.message-meta,.chat-source,.chat-message .who{font-size:13px}
+.record-updates{gap:8px 14px}
+.record-updates>span:first-child,.update-chip{font-size:13px}
+.update-chip{padding:0;background:transparent;border-radius:0;color:var(--muted)}
+.chat-quick{padding:12px 0;gap:8px}
+.chat-quick button{font-size:14px;padding:9px 10px;min-height:40px;background:transparent;border-radius:0}
+.chat-quick .quick-hint{font-size:13px}
+.chat-quick button[aria-pressed=true]{background:var(--soft)}
+.chat-compose textarea{font-size:16px;min-height:92px}
+.chat-actions button{font-size:15px}
+.composer-status,.voice-details>summary,.voice-details .tiny,.voice-options label,
+.voice-options select,.voice-status,.audio-file-label,.transcript-resume{font-size:13px}
+.latest-message{border-radius:0;padding:8px 11px;top:98px;font-size:13px;background:var(--paper)}
+.mobile-chat-toggle{border-radius:0;font-size:16px}
+
+/* Charts retain the colors that encode recorded measurements. */
+.summary-stats{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;border-radius:0}
+.summary-stats>div{border-right:0;padding:22px 24px 22px 0}
+.summary-stats span{font-size:14px}
+.summary-stats strong{font-size:38px}
+.trend-bottom-grid{gap:38px}
+.trend-observation,.cycle-notice{padding:13px 0;border:0;border-top:1px solid var(--line);background:transparent;font-size:14px}
+.trend-filters label,.trend-filters input,.trend-filters select,.draft-switch,
+.plot-controls label,.plot-controls select,.cycle-controls label,.cycle-controls select,
+.cycle-choices legend,.cycle-choices label,.cycle-download,.trend-source .secondary,
+.cycle-table-wrap,.cycle-table,.cycle-table thead th,.cycle-table tbody th,
+.trend-data-table,.trend-data-table th,.detail-fields dt,.detail-fields dd,
+.view-trends ul,.view-trends h4,.chart-legend,.read-guide p,.read-guide h3{font-size:14px}
+.cycle-table small,.source-tag,.trend-pill{font-size:13px}
+.source-tag,.trend-pill{padding:0;background:transparent;border-radius:0}
+.chart-card-heading h2,.trend-bottom-grid h2{font-size:29px}
+.original-words{font-size:14px}
+.original-words blockquote{font-size:15px;border-left:0;padding-left:0}
+.brief-ask{border-left:0;padding-left:0}
+.brief-reasons,.brief-col h3{font-size:14px}
+.exchange-badge,.exchange-counts span{background:transparent;border:0;border-radius:0;padding:0;font-size:13px}
+.api-result{padding:13px 0;border-left:0;border-top:1px solid var(--line);background:transparent;font-size:14px}
+
+/* Treatment selection stays a set of controls, not a grid of cards. */
+.pathway-overlay{background:var(--paper);align-items:flex-start}
+.pathway-panel{max-width:860px;margin-block:auto}
+.pathway-panel h1{font-size:clamp(34px,4vw,52px)}
+.pathway-cards,.pathway-cancers{display:block;margin:26px 0}
+.pathway-card,.pathway-cancers .pathway-card{
+  width:100%;display:block;min-height:0;padding:20px 0;border:0;border-top:1px solid var(--line);
+  border-radius:0;background:transparent;box-shadow:none;text-align:left;
+}
+.pathway-card:hover,.pathway-card:focus-visible{box-shadow:none;background:transparent;border-color:var(--green)}
+.pathway-card:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.pathway-card[aria-current=true],.pathway-cancer[aria-pressed=true]{background:transparent;box-shadow:none;border-top:2px solid var(--green)}
+.pathway-name,.pathway-cancers .pathway-name{display:block;font:400 26px/1.3 var(--serif);margin-bottom:8px}
+.pathway-blurb,.pathway-cancers .pathway-blurb,.pathway-card ul,.pathway-go{font-size:15px}
+.pathway-card ul{margin:12px 0}
+.pathway-go{display:block;margin-top:14px}
+.pathway-checks label{font-size:16px}
+.pathway-note{font-size:14px}
+
+/* Body-map controls lose decorative rounding; the canvas and picking remain intact. */
+.bm-tool,.bm-side-button,.bm-chip,.bm-figure svg,.bm-canvas,.bm-side-prompt{border-radius:0;box-shadow:none}
+.bm-chip,.bm-chip-spot{background:transparent;border:0;border-bottom:1px solid var(--line);padding:4px 0;font-size:14px}
+.bm-selected{gap:10px 16px}
+.bm-tool,.bm-side-button{font-size:14px}
+.bm-side-prompt{padding:10px 0;background:transparent;border-top:1px solid var(--line)}
+.bm-figure figcaption{font-size:13px}
+
+/* Sign in shares the same open page instead of a colored marketing panel. */
+.entry-layout{grid-template-columns:minmax(360px,46%) 1fr;max-width:1440px;margin:auto}
+.entry-layout .welcome{background:transparent;color:var(--ink);padding:48px clamp(28px,5vw,80px) 32px;border-right:1px solid var(--line)}
+.entry-layout .brand{font-size:40px;color:var(--green)}
+.entry-layout .brand span{color:var(--muted);font-size:13px;letter-spacing:.3px}
+.entry-layout .welcome-copy{padding:88px 0 65px}
+.entry-layout .eyebrow{font-size:13px;color:var(--muted);letter-spacing:1px}
+.entry-layout h1{font-size:clamp(40px,4vw,59px);line-height:1.12;letter-spacing:-1px}
+.entry-layout .intro{font-size:17px;color:var(--muted);max-width:440px;line-height:1.7}
+.care-steps{gap:23px;margin-top:42px}
+.care-steps li{padding-top:17px;border-top:1px solid var(--line);gap:0}
+.care-steps .step-number{display:none}
+.care-steps strong{font-size:16px}
+.care-steps p{color:var(--muted);font-size:15px}
+.entry-layout .welcome-footer{font-size:13px;color:var(--muted)}
+.entry-layout main{padding:60px clamp(24px,5vw,70px) 25px}
+.entry-layout .form-wrap{max-width:420px}
+.entry-layout h2{font-size:42px}
+.demo-label{font-size:14px}
+.demo-label>span{display:none}
+.form-intro{font-size:16px}
+.sample-account{padding:20px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent;margin-bottom:28px}
+.sample-account strong{font-size:16px}
+.sample-account p,.sample-account button,.sample-account details,.sample-account dl{font-size:14px;color:var(--muted)}
+.sample-account button{color:var(--green);min-height:36px}
+.sample-account dl{grid-template-columns:80px 1fr}
+.password-field button{font-size:14px}
+.form-error,.form-status{font-size:14px}
+.divider{font-size:13px}
+.demo-note{font-size:14px;text-align:left}
+.help-link{font-size:14px;margin-left:0;padding-left:0}
+.entry-layout footer{font-size:13px;margin-top:40px}
+dialog{border-radius:0;box-shadow:none;font-size:16px;padding:30px;background:var(--paper)}
+dialog p{font-size:15px}
+.toast{border-radius:0;box-shadow:none;font-size:14px}
+
+@media(max-width:1150px){
+  .workspace-header{gap:16px;flex-wrap:wrap}
+  .workspace-header nav{order:3;width:100%;justify-content:flex-start;gap:24px;min-height:40px}
+  .account-controls{margin-left:auto}
+  .workspace-layout{gap:24px;padding-left:22px;padding-right:22px}
+  .conversation-sidebar{padding-left:18px;top:173px;max-height:calc(100dvh - 192px)}
+  .severity-scale{gap:5px}
+  .severity-option,.standard-rating{font-size:14px}
+}
+@media(max-width:940px){
+  .workspace-header{padding:22px 20px}
+  .workspace-header nav{gap:12px 21px;flex-wrap:wrap;justify-content:flex-start}
+  .workspace-header nav a{min-height:34px;font-size:14px}
+  .workspace-layout{display:block;padding:32px 20px 100px}
+  .conversation-sidebar{inset:0;width:100%;padding:22px 20px;max-height:none;border:0;box-shadow:none;background:var(--paper);height:auto}
+  .chat-header{padding-top:0}
+  .chat-messages{padding-top:20px}
+  .chat-quick{padding-left:0;padding-right:0}
+  .chat-compose{padding-left:0;padding-right:0}
+  .latest-message{top:105px}
+  .mobile-chat-close{font-size:14px!important}
+  .daily-grid{display:block}
+  .card,.daily-grid .card{padding:26px 0}
+}
+@media(max-width:800px){
+  .entry-layout{display:block}
+  .entry-layout .welcome{padding:30px 24px;border-right:0;border-bottom:1px solid var(--line)}
+  .entry-layout .brand{font-size:35px}
+  .entry-layout .welcome-copy{padding:36px 0 5px}
+  .entry-layout h1{font-size:39px;max-width:520px}
+  .entry-layout .intro{font-size:16px;max-width:520px}
+  .entry-layout main{padding:34px 24px}
+  .entry-layout .form-wrap{max-width:520px}
+  .entry-layout h2{font-size:36px}
+  .entry-layout footer{margin-top:28px}
+}
+@media(max-width:600px){
+  .sample-strip{padding-left:18px;padding-right:18px}
+  .workspace-header{padding:20px 18px}
+  .wordmark{font-size:31px}
+  .account-controls{gap:14px}
+  .profile-button span:first-child{display:none}
+  .workspace-layout{padding-left:18px;padding-right:18px}
+  .page-heading{display:block;margin-bottom:25px}
+  .page-heading h1{font-size:38px}
+  .date-control{max-width:180px;margin-top:20px}
+  .date-control label,.date-control input{font-size:14px}
+  .card-heading h2{font-size:27px}
+  .symptom-tools select{max-width:155px;font-size:14px}
+  .symptom-top h3{font-size:20px}
+  .severity-scale{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .severity-option,.standard-rating{min-height:48px;font-size:14px}
+  .severity-option span{font-size:13px}
+  .field-grid.three{grid-template-columns:1fr}
+  .field-grid.three>div:last-child{grid-column:auto}
+  .summary-stats>div{padding:19px 12px 19px 0;border:0}
+  .summary-stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .view-trends .card{padding:26px 0}
+  .summary-heading h1{font-size:38px}
+  .chart-card-heading h2{font-size:28px}
+  .plot-controls select{font-size:14px}
+  .care-barriers .card-heading a{font-size:14px}
+  .source-links{gap:10px 16px}
+  .conversation-sidebar{padding:20px 18px}
+  .chat-quick button{font-size:14px;min-height:40px}
+}
+@media print{
+  body{font-size:12px;background:#fff}
+  .card,.daily-grid .card{padding:16px 0;border-top:1px solid #bbb;background:transparent}
+  .card h2{font-size:21px}
+  .tiny,.small,.field-note,.summary-footer{font-size:11px}
+  .conversation-sidebar{display:none!important}
+  .summary-stats{border-top:1px solid #bbb;border-bottom:1px solid #bbb}
+}

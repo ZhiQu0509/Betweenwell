@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#28564b"><meta name="description" content="Sign in to the Betweenwell demo, or explore without an account."><title>Betweenwell · Sign in</title><link rel="stylesheet" href="signin.css?v=13"><script src="demo-entry.js?v=13" defer></script><script src="signin.js?v=13" defer></script><link rel="stylesheet" href="editorial-workspace.css?v=1"></head>
+<body>
+<a class="skip-link" href="#sign-in">Skip to sign in</a>
+<div class="entry-layout">
+ <aside class="welcome" aria-label="About Betweenwell">
+  <a class="brand" href="./">betweenwell<span>Care between visits</span></a>
+  <div class="welcome-copy"><p class="eyebrow">For patients and caregivers</p><h1>A place for how <br>you’re really feeling.</h1><p class="intro">Keep track of symptoms, make sense of care instructions, and prepare for your next visit.</p>
+   <ol class="care-steps"><li><span class="step-number" aria-hidden="true">1</span><div><strong>Tell us about your day</strong><p>Type or speak. Use whichever feels easier.</p></div></li><li><span class="step-number" aria-hidden="true">2</span><div><strong>Keep the details together</strong><p>Symptoms, meals, medicines, and what helped.</p></div></li><li><span class="step-number" aria-hidden="true">3</span><div><strong>See what has changed</strong><p>Bring a clear record to your care team.</p></div></li></ol>
+  </div><p class="welcome-footer">Support through chemotherapy and radiotherapy.</p>
+ </aside>
+ <main id="sign-in" tabindex="-1">
+  <div class="form-wrap"><div class="demo-label"><span aria-hidden="true"></span>Interactive demo</div><h2>Welcome back.</h2><p class="form-intro">Sign in to explore Betweenwell.</p>
+   <div class="sample-account"><div><strong>Use the sample account</strong><p>No registration needed. Please use the example details below.</p></div><button type="button" id="fill-sample">Fill in sample details</button><details id="sample-details"><summary>View sample email and password</summary><dl><dt>Email</dt><dd>alex@example.com</dd><dt>Password</dt><dd>Betweenwell-demo</dd></dl></details></div>
+   <noscript><p class="demo-note">Use Continue without signing in to explore the demo.</p></noscript><form id="signin-form" novalidate autocomplete="off">
+    <div class="field"><label for="email">Email address</label><input id="email" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="alex@example.com" aria-describedby="form-error" required></div>
+    <div class="field"><label for="password">Password</label><div class="password-field"><input id="password" type="password" autocomplete="off" placeholder="Sample password" aria-describedby="form-error" required><button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></div></div>
+    <p id="form-error" class="form-error" role="alert"></p><p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+    <button class="button primary" type="submit">Sign in</button>
+   </form>
+   <div class="divider"><span>or</span></div><a class="button secondary" id="continue-demo" href="app.html#today">Continue without signing in</a><button type="button" class="button secondary" id="start-fresh" style="margin-top:10px;width:100%">Start fresh (clear saved demo data)</button><p class="demo-note" id="fresh-note">Start fresh erases records, treatment setup and body-map marks saved in this browser, then opens the demo from the beginning: choose cancer type, then chemotherapy and/or radiotherapy.</p>
+   <p class="demo-note">This demo uses a fictional patient. Your existing demo records stay in this browser.</p>
+   <button type="button" class="help-link" id="open-help">Need help getting started?</button>
+  </div><footer>Betweenwell <span aria-hidden="true">·</span> Care between visits</footer>
+ </main>
+</div>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Getting started</h2><button type="button" id="close-help" aria-label="Close help">×</button></div><p>Choose <strong>Fill in sample details</strong>, then <strong>Sign in</strong> to try the login flow.</p><p>You can also choose <strong>Continue without signing in</strong> to open the same fictional patient workspace.</p><p>The demo does not create an account or send a password. Leaving it will keep the records already saved in this browser.</p><button type="button" id="help-done" class="button primary">Got it</button></dialog>
+</body></html>
