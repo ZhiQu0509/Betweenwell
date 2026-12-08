@@ -179,7 +179,9 @@ function turn(previous,text){
  else if(parsed.fluids.length)reply='I’ve added that to Water & fluids.';
  if(parsed.symptoms.length>1&&!parsed.symptoms.every(s=>reply.toLowerCase().includes(K.symptoms[s.id].name.toLowerCase())))reply+=' I’ve also recorded '+[...new Set(parsed.symptoms.map(s=>K.symptoms[s.id].name.toLowerCase()))].join(' and ')+'.';
  const question=next(state,ctx);ctx.pending=question;state.conversation=ctx;
- return {state,reply,question,updates:updateLabels(parsed),sources:flags.filter(f=>!priorFlagIds.has(f.id)).map(f=>f.source).slice(0,1),answered};
+ const sources=flags.filter(f=>!priorFlagIds.has(f.id)).map(f=>f.source).slice(0,1);
+ if(parsed.symptoms.some(s=>s.id==='vomiting'&&s.count!==''&&s.count!==undefined&&s.count!=='0')){reply+=' Is this normal? It is common with chemotherapy: about 4 to 6 in 10 people feel sick, and 1 in 10 to 1 in 4 vomit. Fever of 100.4°F (38°C) or more: call your care team right away.';sources.push({title:'Where these numbers come from',url:'evidence.html#nausea'});}
+ return {state,reply,question,updates:updateLabels(parsed),sources,answered};
 }
 root.BetweenwellConversation={turn,next,context,clinicalChoices};if(typeof module!=='undefined'&&module.exports)module.exports=root.BetweenwellConversation;
 })(typeof globalThis!=='undefined'?globalThis:this);
