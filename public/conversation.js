@@ -36,6 +36,14 @@ function attributeQuestion(row,attribute,state){
 }
 function ratingQuestion(row,state){return attributeQuestion(row,'severity',state);}
 function available(s,attribute,state){return P.visibleAttributes(s,state.profile).includes(attribute);}
+const NORMAL={
+ nausea:{text:'Feeling sick is common with chemotherapy. About 4 to 6 in 10 people have it.',anchor:'nausea'},
+ vomiting:{text:'It is common with chemotherapy: about 4 to 6 in 10 people feel sick, and 1 in 10 to 1 in 4 vomit. Fever of 100.4°F (38°C) or more: call your care team right away.',anchor:'nausea'},
+ fatigue:{text:'Feeling very tired is very common during chemotherapy or radiotherapy. About 8 in 10 people have it.',anchor:'fatigue'},
+ skin:{text:'Skin changes are common during breast radiotherapy. Almost everyone gets some, and about 1 in 3 get moderate or worse.',anchor:'skin'},
+ numbness:{text:'Numb or tingling hands and feet are common early with some chemotherapy drugs, and it eases for many. Tell your care team about any new change.',anchor:'neuropathy'},
+ fever:{text:'A temperature of 100.4°F (38°C) or more during chemotherapy: call your care team right away, even at night.',anchor:'fever'}
+};
 function next(state,ctx){
  const required=C.nextQuestion(state,ctx.skipped,ctx.focus);if(required&&required.key!=='baselineCount')return {...required,kind:required.key==='baselineCount'?'baseline':'symptom',multi:required.key==='time',choices:required.key==='time'?['Morning','Afternoon','Evening','Overnight','All day, constant','Off and on through the day']:required.key==='baselineCount'?['Usually once a day.','Usually twice a day.']:['Once','Twice']};
  const barrier=T.nextBarrier(state,ctx);if(barrier)return barrier;
@@ -180,7 +188,9 @@ function turn(previous,text){
  if(parsed.symptoms.length>1&&!parsed.symptoms.every(s=>reply.toLowerCase().includes(K.symptoms[s.id].name.toLowerCase())))reply+=' I’ve also recorded '+[...new Set(parsed.symptoms.map(s=>K.symptoms[s.id].name.toLowerCase()))].join(' and ')+'.';
  const question=next(state,ctx);ctx.pending=question;state.conversation=ctx;
  const sources=flags.filter(f=>!priorFlagIds.has(f.id)).map(f=>f.source).slice(0,1);
- if(parsed.symptoms.some(s=>s.id==='vomiting'&&s.count!==''&&s.count!==undefined&&s.count!=='0')){reply+=' Is this normal? It is common with chemotherapy: about 4 to 6 in 10 people feel sick, and 1 in 10 to 1 in 4 vomit. Fever of 100.4°F (38°C) or more: call your care team right away.';sources.push({title:'Where these numbers come from',url:'evidence.html#nausea'});}
+ ctx.normalShown=ctx.normalShown||[];
+ const fresh=[...new Set(parsed.symptoms.map(s=>s.id))].filter(id=>NORMAL[id]&&!ctx.normalShown.includes(id)).slice(0,2);
+ if(fresh.length){reply+=' Is this normal? '+fresh.map(id=>NORMAL[id].text).join(' ');fresh.forEach(id=>{ctx.normalShown.push(id);if(!sources.some(x=>x.url==='evidence.html#'+NORMAL[id].anchor))sources.push({title:'Where these numbers come from',url:'evidence.html#'+NORMAL[id].anchor});});}
  return {state,reply,question,updates:updateLabels(parsed),sources,answered};
 }
 root.BetweenwellConversation={turn,next,context,clinicalChoices};if(typeof module!=='undefined'&&module.exports)module.exports=root.BetweenwellConversation;
