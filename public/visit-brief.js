@@ -33,11 +33,12 @@ function build(records,{watch=[],names={},max=14,assess=null}={}){
   if(worst>=3)flags.push('You rated it '+SEV[worst].toLowerCase()+' on '+rated.filter(x=>x.sev===worst)[0].date);
   for(let k=1;k<rated.length;k++){if(rated[k].sev-rated[k-1].sev>=2){flags.push('Your rating rose by 2 steps or more on '+rated[k].date);break;}}
   if(list.some(x=>x.heavy))flags.push('You said it got in the way of daily activities');
-  const entry={id,name,days:list.length,worst:rated.length?SEV[worst]:'Not rated',first:list[0].date,last:list[list.length-1].date,flags,listed,
+  const reasons=(listed?[]:['Not on the usual list for this treatment']).concat(flags);
+  const entry={id,name,reasons,days:list.length,worst:rated.length?SEV[worst]:'Not rated',first:list[0].date,last:list[list.length-1].date,flags,listed,
     evidence:ev&&ev.text?ev.text:'',anchor:ev&&ev.anchor||'',evLevel:ev?ev.level:null};
   (!listed?groups.notListed:flags.length?groups.flagged:groups.usual).push(entry);
  }
- if(fever.length)groups.fever.push({id:'fever',name:'Temperature',days:fever.length,worst:fever.reduce((m,x)=>Math.max(m,x.c),0)+' °C',flags:['Recorded at or above 38 °C (100.4 °F), the line the sources give for calling your care team'],listed:false,evidence:'',anchor:'fever'});
+ if(fever.length)groups.fever.push({id:'fever',name:'Temperature',reasons:['Recorded at or above 38 °C (100.4 °F)'],days:fever.length,worst:fever.reduce((m,x)=>Math.max(m,x.c),0)+' °C',flags:['Recorded at or above 38 °C (100.4 °F), the line the sources give for calling your care team'],listed:false,evidence:'',anchor:'fever'});
  for(const k of ['notListed','flagged','usual'])groups[k].sort((x,y)=>y.flags.length-x.flags.length||y.days-x.days);
  const ask=[...groups.fever,...groups.notListed,...groups.flagged],usual=groups.usual;
  return {dayCount:days.length,from:days[0]?.date||'',to:days[days.length-1]?.date||'',usual,ask,groups};
