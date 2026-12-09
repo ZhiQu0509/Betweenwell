@@ -92,7 +92,7 @@ function briefPanel(source,from,end){
  const names=Object.fromEntries(Object.entries(K.symptoms).map(([k,v])=>[k,v.name]));
  const b=VB.build(recs,{watch,names});
  if(!b.dayCount)return '';
- const row=a=>`<li><strong>${esc(a.name)}</strong> <span class="tiny">${a.days} day${a.days===1?'':'s'} · worst: ${esc(a.worst)}</span>${a.reasons?`<ul class="brief-reasons">${a.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}</li>`;
+ const row=a=>BetweenwellVisitBrief.row(a,b.dayCount);
  return `<section class="card visit-brief" aria-labelledby="brief-title-t"><div class="card-heading"><div><h2 id="brief-title-t">For your care team</h2><p class="small">${b.dayCount} recorded day${b.dayCount===1?'':'s'} in this range. The charts below show every day. This brief puts the few things worth asking about first.</p></div></div><div class="brief-grid"><div class="brief-col brief-ask"><h3>Worth asking about</h3>${b.ask.length?`<ul>${b.ask.map(row).join('')}</ul>`:'<p class="small">Nothing stood out by these rules.</p>'}</div><div class="brief-col"><h3>Usual for this treatment</h3>${b.usual.length?`<ul>${b.usual.map(row).join('')}</ul>`:'<p class="small">None recorded.</p>'}</div></div><p class="tiny">Sorted by simple rules on what was recorded: a symptom not on the usual list for the treatment, rated severe, getting worse over the days, or getting in the way of daily life, plus any temperature of 38 °C or more. It is not a clinician’s assessment.</p></section>`;
 }
 function mount(main,state,{download}={}){

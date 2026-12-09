@@ -62,6 +62,15 @@ function rhythm(records,todayIso,windowDays=10){
  return {recorded,window:windowDays,gapDays:lastGap,state};
 }
 
-const api={build,text,rhythm,active};
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// One symptom as a visual row: name, severity pill, a four-step severity meter and a days bar.
+function row(a,total){
+ const lvl=Math.max(0,SEV.findIndex(x=>x===a.worst));
+ const pct=total?Math.max(6,Math.round(100*a.days/total)):0;
+ const steps=[1,2,3,4].map(i=>'<i'+(i<=lvl?' class="on"':'')+'></i>').join('');
+ const why=a.reasons?'<div class="sx-why">'+a.reasons.map(r=>'<span>'+esc(r)+'</span>').join('')+'</div>':'';
+ return '<li class="sx sx-l'+lvl+'"><div class="sx-head"><strong>'+esc(a.name)+'</strong><span class="sx-pill">'+esc(a.worst)+'</span></div><div class="sx-bars"><span class="sx-steps" aria-hidden="true">'+steps+'</span><span class="sx-days"><b><i style="width:'+pct+'%"></i></b><em>'+a.days+' of '+total+' recorded day'+(total===1?'':'s')+'</em></span></div>'+why+'</li>';
+}
+const api={build,text,rhythm,active,row};
 root.BetweenwellVisitBrief=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

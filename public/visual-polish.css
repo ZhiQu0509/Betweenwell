@@ -1,0 +1,83 @@
+/* Visual layer: symptom rows with severity meters, softer cards, richer stats. Loaded last. */
+:root{--sev0:#dfe5dc;--sev1:#9cc2a6;--sev2:#e3b95c;--sev3:#d9803f;--sev4:#b4402f}
+.brief-grid{gap:28px!important}
+.brief-col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 12px;box-shadow:0 6px 18px rgba(40,86,75,.06)}
+.brief-ask{background:linear-gradient(180deg,#fff7f1,#fff);border-color:#ecc9ac}
+.brief-col h3{display:flex;align-items:center;gap:10px;font-size:13px!important;letter-spacing:.9px}
+.brief-ask h3::before,.brief-col:not(.brief-ask) h3::before{content:"";width:12px;height:12px;border-radius:50%;background:#d9803f}
+.brief-col:not(.brief-ask) h3::before{background:#6fa584}
+.brief-col>ul>li.sx{border-top:0;padding:14px 0 16px;border-bottom:1px solid #efe6dc}
+.brief-col>ul>li.sx:last-child{border-bottom:0}
+.sx-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sx-head strong{font:400 21px/1.2 Georgia,serif;color:var(--ink)}
+.sx-pill{font-size:12px;font-weight:700;letter-spacing:.3px;padding:4px 12px;border-radius:999px;background:var(--sev0);color:#3b4a40;white-space:nowrap}
+.sx-l1 .sx-pill{background:#dcefe1;color:#25593a}.sx-l2 .sx-pill{background:#faecc4;color:#7a5410}
+.sx-l3 .sx-pill{background:#f8d8bb;color:#8a3f0c}.sx-l4 .sx-pill{background:#f3c1b8;color:#8e2616}
+.sx-bars{display:flex;align-items:center;gap:16px;margin:12px 0 4px}
+.sx-steps{display:flex;gap:4px;flex:0 0 112px}
+.sx-steps i{flex:1;height:12px;border-radius:4px;background:#e9ece6}
+.sx-l1 .sx-steps i.on{background:var(--sev1)}.sx-l2 .sx-steps i.on{background:var(--sev2)}
+.sx-l3 .sx-steps i.on{background:var(--sev3)}.sx-l4 .sx-steps i.on{background:var(--sev4)}
+.sx-days{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.sx-days b{flex:1;height:8px;border-radius:6px;background:#e9ece6;overflow:hidden}
+.sx-days b i{display:block;height:100%;background:linear-gradient(90deg,#4f8f78,#28564b);border-radius:6px}
+.sx-days em{font:normal 13px var(--sans);color:var(--muted);white-space:nowrap}
+.sx-why{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sx-why span{font-size:13px;padding:5px 12px;border-radius:999px;background:#fdeadb;color:#7a3a10;border:1px solid #f1c9a5}
+.brief-col:not(.brief-ask) .sx-why span{background:#e6f1ea;color:#25593a;border-color:#c8e0d1}
+/* stats as tiles */
+.summary-stats{gap:16px;border:0!important;background:transparent!important;margin:26px 0 30px}
+.summary-stats>div{background:#fff;border:1px solid var(--line)!important;border-radius:14px;box-shadow:0 6px 18px rgba(40,86,75,.06);position:relative;overflow:hidden}
+.summary-stats>div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#4f8f78}
+.summary-stats>div:nth-child(2)::before{background:#6a8fbf}.summary-stats>div:nth-child(3)::before{background:#d9803f}.summary-stats>div:nth-child(4)::before{background:#b4402f}
+.summary-stats strong{font-size:40px}
+/* chart sections as cards */
+.view-trends section.card,.view-trends .trend-bottom-grid>.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 30px;box-shadow:0 8px 24px rgba(40,86,75,.06);margin-bottom:24px}
+.view-trends .visit-brief{background:transparent;border:0;box-shadow:none;padding:28px 0}
+.calendar-cell{border-radius:6px!important}
+.trend-source{border-radius:12px}
+.view-trends ul.treat-list,.view-trends .home-care ul{list-style:none;padding:0}
+/* records page */
+.visit-brief{border-top:0}
+.start-brief,.view-records .card{border-radius:14px}
+.view-trends section.card.visit-brief{background:transparent;border:0;box-shadow:none;padding:28px 0}
+.visit-brief .tiny{margin-top:18px}
+/* care instructions: plain-language plan as four colour-coded cards */
+section.card:has(>.care-group){display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;border-top:0}
+section.card:has(>.care-group)>:not(.care-group){grid-column:1/-1;margin:0}
+.care-group{counter-increment:cg;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px 14px;box-shadow:0 6px 18px rgba(40,86,75,.06);border-top:6px solid var(--cg,#4f8f78)}
+.care-group:nth-of-type(1){--cg:#c4553d;--cgb:#fbe6e0}.care-group:nth-of-type(2){--cg:#4f7fb5;--cgb:#e3edf8}
+.care-group:nth-of-type(3){--cg:#4f8f78;--cgb:#e2f1ea}.care-group:nth-of-type(4){--cg:#d9a22f;--cgb:#fbf0d3}
+.care-group h3{display:flex;align-items:center;gap:12px;font:400 22px/1.2 Georgia,serif;margin:0 0 10px}
+.care-group h3::before{content:counter(cg);flex:0 0 34px;height:34px;border-radius:50%;background:var(--cgb);color:var(--cg);font:700 16px/34px var(--sans);text-align:center}
+.care-group ul{list-style:none;padding:0;margin:0}
+.care-group li{position:relative;padding:8px 0 8px 22px;font-size:15px;line-height:1.5}
+.care-group li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--cg)}
+section.card:has(>.care-group){counter-reset:cg}
+.sx-bars{flex-wrap:wrap;row-gap:8px}.sx-days{min-width:210px}
+/* "N in 10" shown as ten people */
+.pictogram-set{margin:10px 0 14px}
+.pictogram{margin:0 0 12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.pic-people{display:flex;gap:6px}
+.pic-p{flex:1;max-width:30px;color:#dfe3dc;display:block}
+.pic-p svg{display:block;width:100%;height:auto;fill:currentColor}
+.pic-p.is-full{color:#c4553d}.pic-p.is-range{color:#efb9a8}
+.pictogram figcaption{font-size:13px;font-weight:600;color:var(--ink);margin-top:8px;line-height:1.35}
+/* chat: never let the options and composer squeeze the conversation to nothing on short windows */
+.conversation-sidebar{overflow-y:auto}
+.chat-messages{flex:1 1 0;min-height:max(240px,34dvh);max-height:none}
+.chat-quick{max-height:24dvh;overflow-y:auto}
+@media(max-height:820px) and (min-width:941px){
+  .chat-compose textarea{min-height:56px}
+  .chat-header{padding-bottom:10px}.chat-header h2{font-size:22px}
+  .chat-quick{padding:8px 0;max-height:20dvh}
+}
+/* compact answer buttons and a shorter message box */
+.chat-quick{gap:6px;padding:8px 0}
+.chat-quick button{min-height:30px;padding:4px 10px;font-size:13px;line-height:1.3}
+.chat-quick .quick-hint{font-size:12px;margin:0}
+.chat-compose{padding-top:8px;padding-bottom:6px}
+.chat-compose label{font-size:13px}
+.chat-compose textarea{min-height:52px;max-height:110px;font-size:15px}
+.chat-actions{margin-top:6px}.chat-actions .primary,.chat-actions .secondary,.chat-actions button{min-height:38px;font-size:14px}
+.composer-status{margin-top:4px}
