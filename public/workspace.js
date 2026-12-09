@@ -313,11 +313,10 @@ function briefData(){
 }
 function briefHTML(){
  if(!VB)return '';
- const d=briefData(),b=VB.build(d.records,{watch:d.watch,names:symptomNames()});
+ const d=briefData(),PE=window.BetweenwellPatientEvidence,pctx=PE?PE.context(state):null,b=VB.build(d.records,{watch:d.watch,names:symptomNames(),assess:PE&&pctx?id=>PE.assess(id,pctx,''):null});
  const toggle=`<button type="button" class="text-button" id="brief-example">${d.example?'Back to my saved days':'See an example with 12 fictional days'}</button>`;
  if(!b.dayCount)return `<section class="card visit-brief" aria-labelledby="brief-title"><div class="card-heading"><h2 id="brief-title">Brief for my visit</h2>${toggle}</div><p class="small">Save a few days and this page sorts them for your team: what is usual for your treatment, and the few things worth asking about.</p></section>`;
- const row=a=>BetweenwellVisitBrief.row(a,b.dayCount);
- return `<section class="card visit-brief" aria-labelledby="brief-title"><div class="card-heading"><div><h2 id="brief-title">Brief for my visit${d.example?' · example':''}</h2><p class="small">${b.dayCount} recorded day${b.dayCount===1?'':'s'}, ${esc(b.from)} to ${esc(b.to)}. Flagged items come first, then the usual ones.</p></div>${toggle}</div><div class="brief-grid"><div class="brief-col brief-ask"><h3>Flagged from your answers</h3>${b.ask.length?`<ul>${b.ask.map(row).join('')}</ul>`:'<p class="small">Nothing stood out by these rules.</p>'}</div><div class="brief-col"><h3>Listed as usual for this treatment</h3>${b.usual.length?`<ul>${b.usual.map(row).join('')}</ul>`:'<p class="small">None recorded.</p>'}</div></div><p class="tiny">Flagged when a symptom is not on the usual list, you rated it severe or rising, it got in the way of daily life, or a temperature was 38 °C or more. These first-version rules have not been clinically validated and are not a clinician’s assessment.</p></section>`;
+ return `<section class="card visit-brief" aria-labelledby="brief-title"><div class="card-heading"><div><h2 id="brief-title">Brief for my visit${d.example?' · example':''}</h2><p class="small">${b.dayCount} recorded day${b.dayCount===1?'':'s'}, ${esc(b.from)} to ${esc(b.to)}. Flagged items come first, then the usual ones.</p></div>${toggle}</div>${BetweenwellVisitBrief.html(b)}</section>`;
 }
 function bindBrief(){document.getElementById('brief-example')?.addEventListener('click',()=>{briefExample=!briefExample;records();});}
 function rhythmHTML(){

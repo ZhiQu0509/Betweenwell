@@ -12,6 +12,12 @@ function build(m,sentence){
   for(var i=1;i<=10;i++)h+='<span class="pic-p '+(i<=lo?'is-full':i<=hi?'is-range':'')+'">'+PERSON+'</span>';
   return '<figure class="pictogram">'+h+'</div><figcaption>'+txt+'</figcaption></figure>';
 }
+function fromText(t){
+  var sentences=String(t||'').match(/[^.]+\.?/g)||[];
+  for(var i=0;i<sentences.length;i++){RE.lastIndex=0;var m=RE.exec(sentences[i]);if(m){var f=build(m,sentences[i]);if(f)return f.replace('<figure class="pictogram">','<figure class="pictogram pictogram-mini">').replace(/ · [^<]*<\/figcaption>/,'</figcaption>').replace(/ of 10 people<\/figcaption>/,' in 10 patients on your treatment</figcaption>').replace(/(<div class="pic-row" role="img" aria-label=")([^"]*)/,'$1$2');}}
+  return null;
+}
+window.BetweenwellPictogram={fromText:fromText};
 function enhance(p){
   if(p.dataset.pictos)return;p.dataset.pictos='1';
   var text=p.textContent,sentences=text.match(/[^.]+\.?/g)||[],out='';

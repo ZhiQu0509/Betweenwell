@@ -11,7 +11,7 @@ const active=s=>!!s&&s.reported&&s.severity!=='None'&&s.presence!=='No'&&s.frequ
 const sevIndex=s=>Math.max(0,SEV.indexOf(s.severity));
 const avg=a=>a.reduce((n,x)=>n+x,0)/a.length;
 
-function build(records,{watch=[],names={},max=14}={}){
+function build(records,{watch=[],names={},max=14,assess=null}={}){
  const days=[...(records||[])].filter(r=>r&&r.draft).sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(-max);
  const bySymptom=new Map(),fever=[];
  for(const r of days){
@@ -23,30 +23,34 @@ function build(records,{watch=[],names={},max=14}={}){
   const t=r.draft.temperature;
   if(t&&t.value!==''&&t.value!==undefined){const v=Number(t.value);const c=t.unit==='F'?(v-32)*5/9:t.unit==='C'?v:NaN;if(c>=38)fever.push({date:r.date,c:Math.round(c*10)/10});}
  }
- const watched=new Set(watch),usual=[],ask=[];
+ const watched=new Set(watch),groups={fever:[],notListed:[],flagged:[],usual:[]};
  for(const [id,list] of bySymptom){
-  const name=names[id]||id,reasons=[];
+  const name=names[id]||id;
   const rated=list.filter(x=>x.sev>0),worst=rated.reduce((m,x)=>Math.max(m,x.sev),0);
-  if(!watched.has(id))reasons.push('Not on the usual list for this treatment');
-  if(worst>=3)reasons.push('You rated it '+SEV[worst].toLowerCase()+' on '+rated.filter(x=>x.sev===worst)[0].date);
-  if(rated.length>=4){const half=Math.floor(rated.length/2),first=avg(rated.slice(0,half).map(x=>x.sev)),last=avg(rated.slice(-half).map(x=>x.sev));if(last-first>=1)reasons.push('Your ratings went up over the days');}
-  if(list.some(x=>x.heavy))reasons.push('You said it got in the way of daily activities');
-  const entry={id,name,days:list.length,worst:rated.length?SEV[worst]:'Not rated',first:list[0].date,last:list[list.length-1].date};
-  if(reasons.length)ask.push({...entry,reasons});else usual.push(entry);
+  let ev=null;try{ev=assess?assess(id):null;}catch(e){ev=null;}
+  const listed=ev?ev.level==='usual':watched.has(id);
+  const flags=[];
+  if(worst>=3)flags.push('You rated it '+SEV[worst].toLowerCase()+' on '+rated.filter(x=>x.sev===worst)[0].date);
+  if(rated.length>=4){const half=Math.floor(rated.length/2),first=avg(rated.slice(0,half).map(x=>x.sev)),last=avg(rated.slice(-half).map(x=>x.sev));if(last-first>=1)flags.push('Your ratings went up over the days');}
+  if(list.some(x=>x.heavy))flags.push('You said it got in the way of daily activities');
+  const entry={id,name,days:list.length,worst:rated.length?SEV[worst]:'Not rated',first:list[0].date,last:list[list.length-1].date,flags,listed,
+    evidence:ev&&ev.text?ev.text:'',anchor:ev&&ev.anchor||'',evLevel:ev?ev.level:null};
+  (!listed?groups.notListed:flags.length?groups.flagged:groups.usual).push(entry);
  }
- if(fever.length)ask.unshift({id:'fever',name:'Temperature',days:fever.length,worst:fever.reduce((m,x)=>Math.max(m,x.c),0)+' °C',first:fever[0].date,last:fever[fever.length-1].date,reasons:['Recorded at or above 38 °C (100.4 °F), the fever line the sources give for contacting the team']});
- usual.sort((a,b)=>b.days-a.days);ask.sort((a,b)=>b.reasons.length-a.reasons.length||b.days-a.days);
- return {dayCount:days.length,from:days[0]?.date||'',to:days[days.length-1]?.date||'',usual,ask};
+ if(fever.length)groups.fever.push({id:'fever',name:'Temperature',days:fever.length,worst:fever.reduce((m,x)=>Math.max(m,x.c),0)+' °C',flags:['Recorded at or above 38 °C (100.4 °F), the line the sources give for calling your care team'],listed:false,evidence:'',anchor:'fever'});
+ for(const k of ['notListed','flagged','usual'])groups[k].sort((x,y)=>y.flags.length-x.flags.length||y.days-x.days);
+ const ask=[...groups.fever,...groups.notListed,...groups.flagged],usual=groups.usual;
+ return {dayCount:days.length,from:days[0]?.date||'',to:days[days.length-1]?.date||'',usual,ask,groups};
 }
 
+const GROUP_TITLES=[['fever','Fever line'],['notListed','Not on the usual list for your treatment'],['flagged','On the usual list, but you rated it severe or it limited your day'],['usual','On the usual list, no flags']];
 function text(brief,{questions=[]}={}){
  if(!brief.dayCount)return 'No saved days yet.';
- const L=['Brief for my visit',`${brief.dayCount} recorded day${brief.dayCount===1?'':'s'}, ${brief.from} to ${brief.to}`,'','Flagged from your answers'];
- if(brief.ask.length)for(const a of brief.ask)L.push(`- ${a.name}: ${a.reasons.join('; ')} (${a.days} day${a.days===1?'':'s'}, worst: ${a.worst})`);else L.push('- Nothing stood out by these rules.');
- L.push('','Listed as usual for this treatment');
- if(brief.usual.length)for(const u of brief.usual)L.push(`- ${u.name}: ${u.days} day${u.days===1?'':'s'}, worst: ${u.worst}`);else L.push('- None recorded.');
+ const L=['Brief for my visit',`${brief.dayCount} recorded day${brief.dayCount===1?'':'s'}, ${brief.from} to ${brief.to}`];
+ for(const [k,t] of GROUP_TITLES){const g=brief.groups[k];if(!g.length)continue;L.push('',t);
+  for(const a of g)L.push(`- ${a.name}: ${a.days} of ${brief.dayCount} days, worst: ${a.worst}${a.flags.length?' ('+a.flags.join('; ')+')':''}`);}
  if(questions.length){L.push('','My questions');for(const q of questions)L.push('- '+q);}
- L.push('','These groups come from simple rules on what the patient recorded. They are not a clinician\'s assessment.');
+ L.push('','Severity is the patient\'s own rating. "Usual" means listed in the patient information for the treatment. The groups come from simple rules and are not a clinician\'s assessment.');
  return L.join('\n');
 }
 
@@ -63,11 +67,27 @@ function rhythm(records,todayIso,windowDays=10){
 }
 
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-// One symptom as a visual row: name, severity pill, a four-step severity meter and a days bar.
-function row(a,total){
- const why=a.reasons?'<ul class="brief-reasons">'+a.reasons.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>':'';
- return '<li class="sx"><strong>'+esc(a.name)+'</strong> <span class="tiny">'+a.days+' of '+total+' day'+(total===1?'':'s')+' · worst: '+esc(a.worst)+'</span>'+why+'</li>';
+function row(a,total,group){
+ const P=root.BetweenwellPictogram;
+ const you=a.days+' of '+total+' day'+(total===1?'':'s')+' · worst: '+esc(a.worst);
+ const flags=a.flags&&a.flags.length?'<ul class="bx-flags">'+a.flags.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>':'';
+ let like='';
+ if(a.id!=='fever'){
+  const pic=P&&a.evidence?P.fromText(a.evidence):null;
+  const src=a.anchor?' <a href="evidence.html#'+esc(a.anchor)+'" target="_blank" rel="noopener">Source</a>':'';
+  if(group==='notListed')like='<div class="bx-like"><span class="bx-k">Patients like you</span><span>'+(a.evidence&&!pic?esc(a.evidence):'Not on the usual list for your treatment.')+src+'</span></div>';
+  else if(pic)like='<div class="bx-like"><span class="bx-k">Patients like you</span><span>'+pic+src+'</span></div>';
+  else like='<div class="bx-like"><span class="bx-k">Patients like you</span><span>Common with this treatment. Our sources give no reliable count.'+src+'</span></div>';
+ }
+ return '<li class="bx"><strong class="bx-name">'+esc(a.name)+'</strong><div class="bx-you"><span class="bx-k">You</span><span>'+you+'</span></div>'+flags+like+'</li>';
 }
-const api={build,text,rhythm,active,row};
+function html(b){
+ const note='<p class="tiny bx-note">Severity is your own rating. “Usual” means listed in the patient information for your treatment. These groups come from simple first-version rules that have not been clinically validated. They are not a clinician’s assessment.</p>';
+ let out='<div class="bx-groups">';
+ for(const [k,t] of GROUP_TITLES){const g=b.groups[k];if(!g.length)continue;out+='<section class="bx-group bx-'+k+'"><h3>'+esc(t)+'</h3><ul>'+g.map(a=>row(a,b.dayCount,k)).join('')+'</ul></section>';}
+ if(!b.ask.length&&!b.usual.length)out+='<p class="small">Nothing recorded.</p>';
+ return out+'</div>'+note;
+}
+const api={build,text,rhythm,active,row,html};
 root.BetweenwellVisitBrief=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

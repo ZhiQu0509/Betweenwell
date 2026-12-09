@@ -90,10 +90,10 @@ function briefPanel(source,from,end){
  const recs=(source.records||[]).filter(r=>r.date>=from&&r.date<=end);
  const watch=[...new Set(recs.flatMap(r=>K.treatments[r.profile?.treatment]?.watch||[]))];
  const names=Object.fromEntries(Object.entries(K.symptoms).map(([k,v])=>[k,v.name]));
- const b=VB.build(recs,{watch,names});
+ const PE=root.BetweenwellPatientEvidence,pctx=PE?PE.context({profile:recs.length?recs[recs.length-1].profile:{}}):null;
+ const b=VB.build(recs,{watch,names,assess:PE&&pctx?id=>PE.assess(id,pctx,''):null});
  if(!b.dayCount)return '';
- const row=a=>BetweenwellVisitBrief.row(a,b.dayCount);
- return `<section class="card visit-brief" aria-labelledby="brief-title-t"><div class="card-heading"><div><h2 id="brief-title-t">For your care team</h2><p class="small">${b.dayCount} recorded day${b.dayCount===1?'':'s'} in this range. The charts below show every day. Flagged items come first.</p></div></div><div class="brief-grid"><div class="brief-col brief-ask"><h3>Flagged from your answers</h3>${b.ask.length?`<ul>${b.ask.map(row).join('')}</ul>`:'<p class="small">Nothing stood out by these rules.</p>'}</div><div class="brief-col"><h3>Listed as usual for this treatment</h3>${b.usual.length?`<ul>${b.usual.map(row).join('')}</ul>`:'<p class="small">None recorded.</p>'}</div></div><p class="tiny">Flagged when a symptom is not on the usual list, you rated it severe or rising, it got in the way of daily life, or a temperature was 38 °C or more. These first-version rules have not been clinically validated and are not a clinician’s assessment.</p></section>`;
+ return `<section class="card visit-brief" aria-labelledby="brief-title-t"><div class="card-heading"><div><h2 id="brief-title-t">For your care team</h2><p class="small">${b.dayCount} recorded day${b.dayCount===1?'':'s'} in this range. The charts below show every day. Flagged items come first.</p></div></div>${BetweenwellVisitBrief.html(b)}</section>`;
 }
 function mount(main,state,{download}={}){
  function render(){
