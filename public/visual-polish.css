@@ -78,15 +78,14 @@ section.card:has(>.care-group){counter-reset:cg}
 /* ---------- My day: shorter check-in, save always in reach ---------- */
 body.view-today main,main:has(.symptom-card),main:has(.save-bar){display:flex;flex-direction:column}
 main:has(.save-bar)>*{order:5}
-main:has(.save-bar)>.page-heading{order:0}main:has(.save-bar)>.treatment-banner{order:1}main:has(.save-bar)>.safety-strip{order:2}
+main:has(.save-bar)>.page-heading{order:0}main:has(.save-bar)>.treatment-banner{order:1}
 main:has(.save-bar)>.rhythm{order:3}main:has(.save-bar)>.reporter-line{order:4}main:has(.save-bar)>.record-change-status{order:4}
 main:has(.save-bar)>#safety-flags{order:5}main:has(.save-bar)>.card{order:6}main:has(.save-bar)>.daily-grid{order:7}
 main:has(.save-bar)>.notes-card{order:8}main:has(.save-bar)>.care-barriers{order:9}
 main:has(.save-bar)>.save-bar{order:10}main:has(.save-bar)>.start-here{order:20}main:has(.save-bar)>.privacy-note{order:30}
-.safety-strip{margin:0 0 6px;padding:10px 14px;border-left:4px solid #b4402f;background:#fbefeb;font-size:14px;line-height:1.45;color:#5a2217}
 /* symptom cards: only the key questions by default */
 .symptom-card:not(.sx-open) .symptom-recall,.symptom-card:not(.sx-open) .field-grid,.symptom-card:not(.sx-open) .clinical-details,
-.symptom-card:not(.sx-open) .everyday-example,.symptom-card:not(.sx-open) label[for],.symptom-card:not(.sx-open) .symptom-notes,
+.symptom-card:not(.sx-open) .everyday-example,.symptom-card:not(.sx-open) label:has(+.symptom-notes),.symptom-card:not(.sx-open) .symptom-notes,
 .symptom-card:not(.sx-open) .symptom-notes+*:not(.more-toggle),.symptom-card:not(.sx-open) details{display:none}
 .symptom-card{padding:16px 18px;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .symptom-card .symptom-top h3{font:400 22px/1.2 Georgia,serif}
@@ -102,3 +101,12 @@ main:has(.save-bar)>.save-bar{order:10}main:has(.save-bar)>.start-here{order:20}
 .save-bar #save-state{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
 .save-bar .save-actions{display:flex;gap:16px;align-items:center}
 .save-bar .primary{min-height:48px;font-size:17px;padding:0 28px}
+
+/* ---------- less small print ---------- */
+main:has(.save-bar) .page-heading .subtle,main:has(.save-bar) .rhythm p,main:has(.save-bar) .record-change-status,
+main:has(.save-bar) .card-heading p,main:has(.save-bar) .card-heading .small,main:has(.save-bar) .card>p,
+main:has(.save-bar) .card>.subtle,main:has(.save-bar) section>p.small,main:has(.save-bar) .card details.guide,
+main:has(.save-bar) .symptom-card .rating-label span,main:has(.save-bar) .symptom-top+.symptom-recall,
+main:has(.save-bar) .treatment-banner p,main:has(.save-bar) .reporter-line{display:none}
+main:has(.save-bar) .card>details:not(.sx-open):first-of-type>summary{display:none}
+.chat-header p,.chat-quick .quick-hint,.composer-status{display:none}
