@@ -19,7 +19,7 @@ const FAMILIES={
  dc:{name:'docetaxel + carboplatin',usual:['nausea','fatigue','mouth','diarrhea','numbness','pain','vomiting','bleeding'],taxane:true},
  cmf:{name:'CMF',usual:['nausea','vomiting','fatigue','mouth','diarrhea']},
  pc:{name:'paclitaxel + carboplatin',usual:['numbness','fatigue','pain','nausea','vomiting','bleeding','diarrhea'],taxane:true},
- pacl:{name:'paclitaxel',usual:['numbness','fatigue','pain','nausea','diarrhea','skin'],taxane:true},
+ pacl:{name:'paclitaxel',usual:['numbness','fatigue','pain','nausea','diarrhea','skin'],taxane:true,n:{numbness:'About 3 to 5 in 10 have moderate or worse numbness or tingling'},nsrc:'evidence.html#neuropathy'},
  cape:{name:'capecitabine',usual:['handFoot','diarrhea','nausea','vomiting','mouth','fatigue','pain','abdominalPain','drySkin','skin','taste','appetite'],
   n:{handFoot:'Up to 6 in 10',diarrhea:'Up to 5 or 6 in 10',nausea:'Up to 4 in 10',vomiting:'Up to 3 in 10',mouth:'About 2 in 10',fatigue:'Up to 4 in 10',abdominalPain:'Up to 3 in 10'},nsrc:U.cape,
   extra:['Diarrhea on capecitabine can turn serious quickly. Call your care team early, and do not wait for it to pass.']},
@@ -124,7 +124,7 @@ function assess(id,ctx,text){
  if(fam.usual.includes(id)){
   const own=fam.n&&fam.n[id];
   let line;
-  if(own)line='Patients like you, on '+fam.name+': '+own.charAt(0).toLowerCase()+own.slice(1)+(/low platelets/.test(own)?'.':' also have '+w+'.');
+  if(own)line='Patients like you, on '+fam.name+': '+own.charAt(0).toLowerCase()+own.slice(1)+(/ have /.test(own)?'.':' also have '+w+'.');
   else if(CHEMO_N[id])line='Patients like you, on chemotherapy for breast cancer: '+CHEMO_N[id].charAt(0).toLowerCase()+CHEMO_N[id].slice(1)+' also have '+w+'. '+'It is a known effect of '+fam.name+'.';
   else line='';
   if(id==='numbness'&&fam.taxane)line+=(line?' ':'')+'Tell your care team about any new change, because it can need a dose change.';

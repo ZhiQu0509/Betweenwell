@@ -31,7 +31,7 @@ function build(records,{watch=[],names={},max=14,assess=null}={}){
   const listed=ev?ev.level==='usual':watched.has(id);
   const flags=[];
   if(worst>=3)flags.push('You rated it '+SEV[worst].toLowerCase()+' on '+rated.filter(x=>x.sev===worst)[0].date);
-  if(rated.length>=4){const half=Math.floor(rated.length/2),first=avg(rated.slice(0,half).map(x=>x.sev)),last=avg(rated.slice(-half).map(x=>x.sev));if(last-first>=1)flags.push('Your ratings went up over the days');}
+  for(let k=1;k<rated.length;k++){if(rated[k].sev-rated[k-1].sev>=2){flags.push('Your rating rose by 2 steps or more on '+rated[k].date);break;}}
   if(list.some(x=>x.heavy))flags.push('You said it got in the way of daily activities');
   const entry={id,name,days:list.length,worst:rated.length?SEV[worst]:'Not rated',first:list[0].date,last:list[list.length-1].date,flags,listed,
     evidence:ev&&ev.text?ev.text:'',anchor:ev&&ev.anchor||'',evLevel:ev?ev.level:null};
@@ -82,7 +82,7 @@ function row(a,total,group){
  return '<li class="bx"><strong class="bx-name">'+esc(a.name)+'</strong><div class="bx-you"><span class="bx-k">You</span><span>'+you+'</span></div>'+flags+like+'</li>';
 }
 function html(b){
- const note='<p class="tiny bx-note">Severity is your own rating. “Usual” means listed in the patient information for your treatment. These groups come from simple first-version rules that have not been clinically validated. They are not a clinician’s assessment.</p>';
+ const note='<p class="tiny bx-note">Severity is your own rating. “Usual” means listed in the patient information for your treatment. A symptom is flagged when you rate it severe, your rating rises by 2 steps or more, or it got in the way of daily life (<a href="evidence.html#flags" target="_blank" rel="noopener">sources</a>). These rules are a first version, not yet tested against clinician judgement, and not a clinician’s assessment.</p>';
  let out='<div class="bx-groups">';
  for(const [k,t] of GROUP_TITLES){const g=b.groups[k];if(!g.length)continue;out+='<section class="bx-group bx-'+k+'"><h3>'+esc(t)+'</h3><ul>'+g.map(a=>row(a,b.dayCount,k)).join('')+'</ul></section>';}
  if(!b.ask.length&&!b.usual.length)out+='<p class="small">Nothing recorded.</p>';
