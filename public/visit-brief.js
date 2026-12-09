@@ -28,9 +28,9 @@ function build(records,{watch=[],names={},max=14}={}){
   const name=names[id]||id,reasons=[];
   const rated=list.filter(x=>x.sev>0),worst=rated.reduce((m,x)=>Math.max(m,x.sev),0);
   if(!watched.has(id))reasons.push('Not on the usual list for this treatment');
-  if(worst>=3)reasons.push('Rated '+SEV[worst].toLowerCase()+' on '+rated.filter(x=>x.sev===worst)[0].date);
-  if(rated.length>=4){const half=Math.floor(rated.length/2),first=avg(rated.slice(0,half).map(x=>x.sev)),last=avg(rated.slice(-half).map(x=>x.sev));if(last-first>=1)reasons.push('Getting worse over the days recorded');}
-  if(list.some(x=>x.heavy))reasons.push('Got in the way of daily activities');
+  if(worst>=3)reasons.push('You rated it '+SEV[worst].toLowerCase()+' on '+rated.filter(x=>x.sev===worst)[0].date);
+  if(rated.length>=4){const half=Math.floor(rated.length/2),first=avg(rated.slice(0,half).map(x=>x.sev)),last=avg(rated.slice(-half).map(x=>x.sev));if(last-first>=1)reasons.push('Your ratings went up over the days');}
+  if(list.some(x=>x.heavy))reasons.push('You said it got in the way of daily activities');
   const entry={id,name,days:list.length,worst:rated.length?SEV[worst]:'Not rated',first:list[0].date,last:list[list.length-1].date};
   if(reasons.length)ask.push({...entry,reasons});else usual.push(entry);
  }
@@ -41,9 +41,9 @@ function build(records,{watch=[],names={},max=14}={}){
 
 function text(brief,{questions=[]}={}){
  if(!brief.dayCount)return 'No saved days yet.';
- const L=['Brief for my visit',`${brief.dayCount} recorded day${brief.dayCount===1?'':'s'}, ${brief.from} to ${brief.to}`,'','Worth asking about'];
+ const L=['Brief for my visit',`${brief.dayCount} recorded day${brief.dayCount===1?'':'s'}, ${brief.from} to ${brief.to}`,'','Flagged from your answers'];
  if(brief.ask.length)for(const a of brief.ask)L.push(`- ${a.name}: ${a.reasons.join('; ')} (${a.days} day${a.days===1?'':'s'}, worst: ${a.worst})`);else L.push('- Nothing stood out by these rules.');
- L.push('','Usual for this treatment');
+ L.push('','Listed as usual for this treatment');
  if(brief.usual.length)for(const u of brief.usual)L.push(`- ${u.name}: ${u.days} day${u.days===1?'':'s'}, worst: ${u.worst}`);else L.push('- None recorded.');
  if(questions.length){L.push('','My questions');for(const q of questions)L.push('- '+q);}
  L.push('','These groups come from simple rules on what the patient recorded. They are not a clinician\'s assessment.');
@@ -65,11 +65,8 @@ function rhythm(records,todayIso,windowDays=10){
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 // One symptom as a visual row: name, severity pill, a four-step severity meter and a days bar.
 function row(a,total){
- const lvl=Math.max(0,SEV.findIndex(x=>x===a.worst));
- const pct=total?Math.max(6,Math.round(100*a.days/total)):0;
- const steps=[1,2,3,4].map(i=>'<i'+(i<=lvl?' class="on"':'')+'></i>').join('');
- const why=a.reasons?'<div class="sx-why">'+a.reasons.map(r=>'<span>'+esc(r)+'</span>').join('')+'</div>':'';
- return '<li class="sx sx-l'+lvl+'"><div class="sx-head"><strong>'+esc(a.name)+'</strong><span class="sx-pill">'+esc(a.worst)+'</span></div><div class="sx-bars"><span class="sx-steps" aria-hidden="true">'+steps+'</span><span class="sx-days"><b><i style="width:'+pct+'%"></i></b><em>'+a.days+' of '+total+' recorded day'+(total===1?'':'s')+'</em></span></div>'+why+'</li>';
+ const why=a.reasons?'<ul class="brief-reasons">'+a.reasons.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>':'';
+ return '<li class="sx"><strong>'+esc(a.name)+'</strong> <span class="tiny">'+a.days+' of '+total+' day'+(total===1?'':'s')+' · worst: '+esc(a.worst)+'</span>'+why+'</li>';
 }
 const api={build,text,rhythm,active,row};
 root.BetweenwellVisitBrief=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
